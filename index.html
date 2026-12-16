@@ -616,7 +616,7 @@ body:has(dialog[open]) { overflow: hidden; }
         </li>
         <li data-key="expansion" data-label="Ex vivo expansion"
             data-file="assets/Ex vivo auxetic design expansion.mp4">
-          The auxetic device expands during an <em>ex vivo</em> test in swine tissue. Device was first crimped by water-soluble ties.
+          The auxetic device expands during an <em>ex vivo</em> test in dead swine tissue for preliminary testing. Device was first crimped by water-soluble ties.
         </li>
         <li data-key="full-test" data-label="Full probe test (FEA)"
             data-file="assets/Full probe testing fea.mp4">
@@ -909,19 +909,19 @@ body:has(dialog[open]) { overflow: hidden; }
       <ol class="gallery-items" hidden>
         <li data-key="setup" data-label="Full setup"
             data-file="assets/apparatus.mp4">
-          A motor advances the plunger of a syringe mounted above a collection vial.
+          Motor pushes syringe plunger down. It is mounted above a collection vial.
         </li>
         <li data-key="closeup" data-label="Close-up"
             data-file="assets/syringe.mp4">
-          A closer look at the syringe grip and plunger during a test.
+          Closer look at the syringe grip and plunger during a test.
         </li>
         <li data-key="stand" data-label="Test stand"
             data-file="assets/test-stand.jpg">
-          Still from the benchtop test showing the motor, syringe and collection vial.
+          Still from the benchtop test showing the motor, syringe, and the collection vial.
         </li>
         <li data-key="casings" data-label="Casing designs"
             data-template="casings">
-          Compare the grip and the 2 views of the stepper motor housing. Select a view to see the full image.
+          Compare the grip and the 2 views of the stepper motor housing.
         </li>
       </ol>
       <template id="casings">
@@ -972,7 +972,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <ol class="gallery-items" hidden>
         <li data-key="poster" data-label="SURE 2022 · Pediatric cardiac stent"
             data-file="assets/SURE 2022 Poster.jpeg">
-          Development of a Metallic Biocompatible Pediatric Cardiac Stent. A. R. Ismael, M. Lawal, H. Valtchanov and R. Mongrain, McGill University.
+          <em>Development of a Metallic Biocompatible Pediatric Cardiac Stent</em>. <strong>A. R. Ismael</strong>, M. Lawal, H. Valtchanov and R. Mongrain, McGill University.
         </li>
       </ol>
     </article>
@@ -1078,7 +1078,7 @@ document.querySelectorAll('#projects article').forEach(article => {
     label: slide.dataset.label,
     file: slide.dataset.file,
     template: slide.dataset.template,
-    caption: slide.textContent.trim()
+    caption: slide
   }));
   projects[article.id] = { items };
 });
@@ -1093,9 +1093,19 @@ function setZoom(expanded) {
   zoom.style.width = expanded ? Math.max(viewport.clientWidth * 2, previewImage.naturalWidth) + 'px' : '';
 }
 
+// Keep inline formatting from gallery captions and treat photo alt text as plain text.
+function renderCaption(target, source) {
+  if (typeof source === 'string') {
+    target.textContent = source;
+  } else {
+    const copy = source.cloneNode(true);
+    target.replaceChildren(...copy.childNodes);
+  }
+}
+
 function enlarge(file, label, description, poster = false) {
   select('#preview-title').textContent = label;
-  select('#preview-caption').textContent = description;
+  renderCaption(select('#preview-caption'), description);
   preview.classList.toggle('poster', poster);
   setZoom(false);
   previewImage.src = file;
@@ -1160,7 +1170,7 @@ function showMedia(item) {
     still.setAttribute('aria-label', 'Enlarge ' + item.label);
     const image = document.createElement('img');
     image.src = item.file;
-    image.alt = item.caption;
+    image.alt = item.caption.textContent.trim();
     still.append(image);
     still.onclick = () => enlarge(item.file, item.label, item.caption);
     stage.append(still);
@@ -1185,7 +1195,7 @@ function show(n) {
   const item = project.items[n];
   choices.value = String(n);
   select('.count').textContent = (n + 1) + ' / ' + project.items.length;
-  caption.textContent = item.caption;
+  renderCaption(caption, item.caption);
   if (item.template) showComparison(item);
   else showMedia(item);
   stage.scrollTop = 0;
