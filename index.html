@@ -571,7 +571,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <p class="meta"><em>Nature</em> <span>·</span> 2025</p>
       <h3><a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Mechanical underwater adhesive devices for soft substrates</a></h3>
       <p>Z. Kang, J. A. Gomez, A. M. Ross, … <strong>A. R. Ismael</strong>, et al.</p>
-      <a class="project-link" href="#adhesion" aria-label="View project — Underwater adhesion on soft tissue">View project <span aria-hidden="true">↓</span></a>
+      <a class="project-link" href="#remora-project" aria-label="View project — Underwater adhesion on soft tissue">View project <span aria-hidden="true">↓</span></a>
     </div>
   </section>
   <!-- PROJECTS
@@ -601,7 +601,7 @@ body:has(dialog[open]) { overflow: hidden; }
           </span>
           <span class="project-date"><span class="separator">·</span> Jun. 2026 – Present</span>
         </p>
-        <h3 id="ingestible-title"><button type="button" data-project="ingestible" data-slide="setup">Self-deploying ingestible for the digestive tract</button></h3>
+        <h3 id="ingestible-title"><button type="button" data-project="ingestible" data-slide="setup">Targeted gut mechanoreceptor recruitment</button></h3>
       </div>
 
       <!-- GALLERY | Self-deploying ingestible for the digestive tract -->
@@ -773,8 +773,8 @@ body:has(dialog[open]) { overflow: hidden; }
     </article>
 
     <!-- ADHESION -->
-    <article id="adhesion" tabindex="-1">
-      <button class="cover" data-project="adhesion" data-slide="simulation" aria-labelledby="gallery-label adhesion-title">
+    <article id="remora-project" tabindex="-1">
+      <button class="cover" data-project="remora-project" data-slide="simulation" aria-labelledby="gallery-label remora-title">
         <img src="assets/grip.jpg" alt="Cross-section of an adhesive device in contact with a soft surface">
         <span class="play" aria-hidden="true"></span>
       </button>
@@ -789,7 +789,7 @@ body:has(dialog[open]) { overflow: hidden; }
           </span>
           <span class="project-date"><span class="separator">·</span> Aug. 2023 – Dec. 2024</span>
         </p>
-        <h3 id="adhesion-title"><button type="button" data-project="adhesion" data-slide="simulation">Underwater adhesion on soft tissue</button></h3>
+        <h3 id="remora-title"><button type="button" data-project="remora-project" data-slide="simulation">Underwater adhesion on soft tissue</button></h3>
       </div>
 
       <!-- GALLERY | Underwater adhesion on soft tissue -->
@@ -1061,6 +1061,13 @@ body:has(dialog[open]) { overflow: hidden; }
 </dialog>
 <!-- GALLERY CONTROLS. Edit the media lists under PROJECTS to change slides. -->
 <script>
+// Keep older bookmarks working. EasyList hides elements with id="adhesion".
+function redirectRemoraBookmark() {
+  if (location.hash === '#adhesion') location.replace('#remora-project');
+}
+redirectRemoraBookmark();
+window.addEventListener('hashchange', redirectRemoraBookmark);
+
 const select = selector => document.querySelector(selector);
 const dialog = select('#gallery');
 const preview = select('#image-preview');
@@ -1254,3 +1261,4 @@ dialog.addEventListener('keydown', event => {
 </script>
 </body>
 </html>
+
