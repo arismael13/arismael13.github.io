@@ -741,17 +741,17 @@ body:has(dialog[open]) { overflow: hidden; }
             data-file="assets/bench.mp4">
           A 3D-printed unit cell between the plates of a testing machine.
         </li>
-        <li data-key="simulation-a" data-label="Simulation A"
+        <li data-key="simulation-a" data-label="Deactivated unit cell compression"
             data-file="assets/compression.mp4">
-          The mesh shows how the wings of the unit cell deform under compression.
+          FEA shows how a "deactivated" unit cell (wings are open) compresses.
         </li>
-        <li data-key="simulation-b" data-label="Simulation B"
+        <li data-key="simulation-b" data-label="Activated unit cell compression"
             data-file="assets/second-mesh.mp4">
-          A second compression model shows how deformation concentrates near the joints.
+          FEA shows the unit cell first "closing" its wings before being compresses. This changes the stiffness.
         </li>
-        <li data-key="compression-results" data-label="Compression and force–displacement"
+        <li data-key="compression-results" data-label="Compression and force-displacement curve"
             data-template="compression-results">
-          The simulation shows the unit cell under compression. The curve shows how force changes with displacement.
+          Simulation shows the deactivated unit cell under compression. The curve shows what resistive force is induced in the unit cell as the plate is displaced.
         </li>
       </ol>
       <template id="compression-results">
@@ -880,7 +880,7 @@ body:has(dialog[open]) { overflow: hidden; }
         </li>
         <li data-key="mesh" data-label="Mesh view"
             data-file="assets/needle-model.jpg">
-          Still from the steel needle simulation showing the mesh used to model the 2 stem cells.
+          Still from the steel needle simulation showing the mesh used to model the 2 stem cells. Circle shows extensive cell damage.
         </li>
       </ol>
     </article>
