@@ -309,6 +309,14 @@ article:last-child,.paper:last-child { padding-bottom: 3px; }
 .comparison:has(.plot-pair > :last-child:nth-child(2)) { max-width: 100%; }
 .plot-pair .detail { width: 100%; }
 .plot-pair figcaption { justify-content: center; }
+/* Show the whole CAD model and a close-up of the tube at the same height. */
+.comparison .kirigami-pair {
+  grid-template-columns: 1.415fr 1fr;
+  max-width: calc(240cqh - 144px);
+  margin: auto;
+}
+.kirigami-pair .prototype { aspect-ratio: 1; }
+.kirigami-pair .prototype img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 65%; }
 @media(max-width:670px) {
   .comparison .plot-pair { gap: 12px 8px; }
   .comparison:has(.plot-pair) { max-width: 100%; }
@@ -613,7 +621,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <ol class="gallery-items" hidden>
         <li data-key="setup" data-label="Setup photo"
             data-file="assets/electrodes.jpg">
-          Reference and recording needle electrodes in an <em>ex vivo</em> preparation of rat duodenum.
+          Reference and recording needle electrodes in an <em>ex vivo</em> preparation of rat duodenum to obtain electrophysiological data.
         </li>
         <li data-key="recording" data-label="Recording setup"
             data-file="assets/Electrophysiology Recording.mp4">
@@ -703,8 +711,8 @@ body:has(dialog[open]) { overflow: hidden; }
           The flexural tool mounted in the test fixture, with cables routed through the support. Cable tension actuates the tool.
         </li>
         <li data-key="flexural tool design" data-label="Kirigami flexural tool"
-            data-file="assets/Kirigami flexural tool.png">
-          Flexible tool with kirigami-inspired cuts for flexibility while retaining stiffness.
+            data-template="kirigami-tube">
+          The kirigami cuts allow the tube to bend while retaining stiffness.
         </li>
         <li data-key="c-curve" data-label="C-curve test"
             data-file="assets/C curve test.mp4">
@@ -719,6 +727,22 @@ body:has(dialog[open]) { overflow: hidden; }
           Our McGill capstone team presenting the portable soft robotics platform for ENT surgery.
         </li> -->
       </ol>
+      <template id="kirigami-tube">
+        <div class="plot-pair kirigami-pair">
+          <figure>
+            <figcaption>CAD model</figcaption>
+            <button type="button" class="detail" data-label="Kirigami tube · CAD model">
+              <img width="879" height="621" src="assets/Kirigami%20flexural%20tool.png" alt="CAD model showing the repeating cuts around the kirigami tube.">
+            </button>
+          </figure>
+          <figure>
+            <figcaption>Fabricated tube</figcaption>
+            <button type="button" class="detail prototype" data-label="Fabricated kirigami tube" data-layout="portrait">
+              <img width="591" height="1280" src="assets/Kirigami%20tube%20fabricated.jpg" alt="Pink kirigami tube held between two fingers, showing the cut pattern along its length.">
+            </button>
+          </figure>
+        </div>
+      </template>
     </article>
 
     <!-- MIDSOLE -->
@@ -931,6 +955,10 @@ body:has(dialog[open]) { overflow: hidden; }
         <li data-key="casings" data-label="Casing designs"
             data-template="casings">
           Compare the grip and the 2 views of the stepper motor housing.
+        </li>
+        <li data-key="fabricated-grip" data-label="Fabricated ergonomic grip"
+            data-file="assets/Ergonomic design fabricated.jpg">
+          The fabricated syringe grip held in one hand, showing how the fingers fit into the grooves.
         </li>
       </ol>
       <template id="casings">
@@ -1180,7 +1208,7 @@ function showComparison(item) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const image = link.querySelector('img');
-      enlarge(image.getAttribute('src'), link.dataset.label, image.alt);
+      enlarge(image.getAttribute('src'), link.dataset.label, image.alt, link.dataset.layout);
     };
   });
   stage.append(group);
